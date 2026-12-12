@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+tmp/
+.tmp/
+local_manifest.json
+cookies*.json
