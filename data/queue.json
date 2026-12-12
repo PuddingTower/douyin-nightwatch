@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T16:01:40+08:00",
-  "ready_count": 18,
-  "done_count": 4,
+  "updatedAt": "2026-12-12T16:07:33+08:00",
+  "ready_count": 15,
+  "done_count": 7,
   "batches": [
     {
       "batch_id": "batch_20261212_141841",
@@ -116,7 +116,7 @@
       "job_id": "dy_ep05_7712751414954429723",
       "batch_id": "batch_20261212_141841",
       "order": 5,
-      "status": "ready",
+      "status": "done",
       "aweme_id": "7712751414954429723",
       "kind": "video",
       "title": "[#05] 千禧网络怪谈第五期 本集爆炸高能",
@@ -135,13 +135,13 @@
       "meta_url": "https://github.com/PuddingTower/douyin-nightwatch/releases/download/media-inbox/dy_ep05_7712751414954429723_meta.json",
       "focus": "按集号严格顺序深度拆解：1) 逐字转录所有聊天记录(QQ/网吧弹窗/贴吧/表格/寻人启事/记事本)与人物对话；2) 原文保留任何编码乱码或异常字符(如 银斤拷/锟斤拷 类线索)并给出解码推演；3) 记录精确到秒的画面闪帧、异常音效、日期时间节点与热评补充细节；4) 结合前序集数串联人物关系、状态变化(失踪/正在回来/已回来)与全案规则逻辑。",
       "queued_at": "2026-12-12T14:18:41+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T16:07:33+08:00"
     },
     {
       "job_id": "dy_ep06_7713094270152052018",
       "batch_id": "batch_20261212_141841",
       "order": 6,
-      "status": "ready",
+      "status": "done",
       "aweme_id": "7713094270152052018",
       "kind": "video",
       "title": "[#06] 千禧网络怪谈第六期 更新来了，猛人上线",
@@ -160,7 +160,7 @@
       "meta_url": "https://github.com/PuddingTower/douyin-nightwatch/releases/download/media-inbox/dy_ep06_7713094270152052018_meta.json",
       "focus": "按集号严格顺序深度拆解：1) 逐字转录所有聊天记录(QQ/网吧弹窗/贴吧/表格/寻人启事/记事本)与人物对话；2) 原文保留任何编码乱码或异常字符(如 银斤拷/锟斤拷 类线索)并给出解码推演；3) 记录精确到秒的画面闪帧、异常音效、日期时间节点与热评补充细节；4) 结合前序集数串联人物关系、状态变化(失踪/正在回来/已回来)与全案规则逻辑。",
       "queued_at": "2026-12-12T14:18:41+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T16:07:33+08:00"
     },
     {
       "job_id": "dy_ep07_7713430745749949723",
@@ -191,7 +191,7 @@
       "job_id": "dy_ep08_7713906712964533544",
       "batch_id": "batch_20261212_141841",
       "order": 8,
-      "status": "ready",
+      "status": "done",
       "aweme_id": "7713906712964533544",
       "kind": "video",
       "title": "[#08] 千禧网络怪谈第八期 本集有老熟人回归",
@@ -210,7 +210,7 @@
       "meta_url": "https://github.com/PuddingTower/douyin-nightwatch/releases/download/media-inbox/dy_ep08_7713906712964533544_meta.json",
       "focus": "按集号严格顺序深度拆解：1) 逐字转录所有聊天记录(QQ/网吧弹窗/贴吧/表格/寻人启事/记事本)与人物对话；2) 原文保留任何编码乱码或异常字符(如 银斤拷/锟斤拷 类线索)并给出解码推演；3) 记录精确到秒的画面闪帧、异常音效、日期时间节点与热评补充细节；4) 结合前序集数串联人物关系、状态变化(失踪/正在回来/已回来)与全案规则逻辑。",
       "queued_at": "2026-12-12T14:18:41+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T16:07:33+08:00"
     },
     {
       "job_id": "dy_ep09_7713906547310480691",
