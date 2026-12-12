@@ -1,0 +1,214 @@
+name: Pack Douyin Media
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_asset:
+        description: "Release asset name on media-inbox (e.g. manifest_20261212.json.gz)"
+        required: true
+        type: string
+      focus:
+        description: "Custom analysis focus (optional)"
+        required: false
+        default: ""
+        type: string
+      batch_title:
+        description: "Batch display title (optional)"
+        required: false
+        default: ""
+        type: string
+      force:
+        description: "Force repack even if already queued"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: douyin-nightwatch-state
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-requests python3-pil python3-numpy
+
+      - name: Download manifest & plan shards
+        id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MANIFEST_ASSET: ${{ inputs.manifest_asset }}
+          IN_FORCE: ${{ inputs.force }}
+        run: |
+          gh release view media-inbox >/dev/null 2>&1 || \
+            gh release create media-inbox --title "DouyinNightWatch Media Inbox" --notes "Multimodal video and image bundles for Gemini Task consumption."
+          mkdir -p /tmp/manifest_box
+          gh release download media-inbox --pattern "$MANIFEST_ASSET" --dir /tmp/manifest_box
+          python3 - << 'PY'
+          import gzip, json, os, pathlib
+          box = pathlib.Path("/tmp/manifest_box")
+          f = next(box.iterdir())
+          raw = f.read_bytes()
+          if f.name.endswith(".gz"):
+              raw = gzip.decompress(raw)
+          pathlib.Path("/tmp/manifest.json").write_bytes(raw)
+          PY
+          FORCE_FLAG=""
+          if [ "$IN_FORCE" = "true" ] || [ "$IN_FORCE" = "True" ]; then
+            FORCE_FLAG="--force"
+          fi
+          python3 scripts/douyin_packer.py \
+            --manifest-file /tmp/manifest.json \
+            --shards 8 \
+            --plan-shards-out /tmp/plan.json \
+            $FORCE_FLAG
+          python3 - << 'PY'
+          import json, os
+          plan = json.load(open("/tmp/plan.json", encoding="utf-8"))
+          shards = plan.get("shards") or []
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"has_work={'true' if shards else 'false'}\n")
+              out.write(f"matrix={json.dumps({'include': shards}, ensure_ascii=False)}\n")
+          PY
+
+      - name: Upload manifest artifact for shards
+        uses: actions/upload-artifact@v4
+        with:
+          name: pack-manifest
+          path: /tmp/manifest.json
+
+  pack_shard:
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install ffmpeg & Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-requests python3-pil python3-numpy
+
+      - name: Download manifest artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: pack-manifest
+          path: /tmp/manifest_dir
+
+      - name: Pack shard ${{ matrix.shard }}
+        env:
+          SHARD_IDS: ${{ matrix.aweme_ids }}
+        run: |
+          python3 scripts/douyin_packer.py \
+            --manifest-file /tmp/manifest_dir/manifest.json \
+            --aweme-ids "$SHARD_IDS" \
+            --repo "${{ github.repository }}" \
+            --release-tag "media-inbox" \
+            --out-dir "/tmp/shard_assets" \
+            --workers 2 \
+            --force
+
+      - name: Upload MP4 & keyframe bundles to media-inbox Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob
+          FILES=(/tmp/shard_assets/*)
+          if [ ${#FILES[@]} -gt 0 ]; then
+            for attempt in 1 2 3; do
+              gh release upload media-inbox "${FILES[@]}" --clobber && break
+              sleep $((attempt * 3))
+            done
+          fi
+          mkdir -p /tmp/shard_metas
+          cp /tmp/shard_assets/*_meta.json /tmp/shard_metas/ 2>/dev/null || true
+
+      - name: Upload shard metadata artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-metas-${{ matrix.shard }}
+          path: /tmp/shard_metas/*_meta.json
+          if-no-files-found: ignore
+
+  finalize:
+    needs: [plan, pack_shard]
+    if: always() && needs.plan.outputs.has_work == 'true' && (needs.pack_shard.result == 'success' || needs.pack_shard.result == 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 5
+
+      - name: Download all shard metadata artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-metas-*
+          path: /tmp/all_metas
+
+      - name: Merge queue, cleanup temp manifest asset & rebuild PWA
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MANIFEST_ASSET: ${{ inputs.manifest_asset }}
+          IN_FOCUS: ${{ inputs.focus }}
+          IN_TITLE: ${{ inputs.batch_title }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-requests python3-pil python3-numpy
+          python3 scripts/douyin_packer.py \
+            --focus "$IN_FOCUS" \
+            --batch-title "$IN_TITLE" \
+            --repo "${{ github.repository }}" \
+            --release-tag "media-inbox" \
+            --merge-metas-dir "/tmp/all_metas"
+          python3 scripts/apply_reports.py --rebuild-only
+          gh release delete-asset media-inbox "$MANIFEST_ASSET" -y >/dev/null 2>&1 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/queue.json data/reports_bundle.json data/site_data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(queue): pack Douyin media bundles into queue"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: "."
+
+  deploy_pages:
+    needs: finalize
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for artifact index consistency
+        run: sleep 3
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

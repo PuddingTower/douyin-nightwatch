@@ -1,0 +1,40 @@
+目标：对抖音博主 @jadespart《千禧网络怪谈》已打包入队的全部 22 期作品（含第1~20期原画视频、第15条「十万粉纪念人物设定集（10图）」图文帖、以及第19条「25w粉问答」），进行**两阶段原生全模态深度拆解与严格按集序串联推理**，并产出：
+① 每集一份可读精读文档 + 结构化 JSON 文档存入我的私有 Google Docs；
+② 全部 22 期通读串联后的《千禧网络怪谈全集总评：完整时间线、人物状态表、乱码破译与真相推演》长文与总评 JSON 文档，自动同步到我的阅览室 https://puddingtower.github.io/douyin-nightwatch/ 。
+
+安全与全自动铁律（必须严格遵守）：
+- 全程严禁访问 `douyin.com` 或读取任何 Cookie、token、密钥文件；所有原画视频包与关键帧均通过 `PuddingTower/douyin-nightwatch` 的公开 HTTPS 链接匿名拉取。
+- 全程严禁执行 `git push` 或任何带鉴权头的外部写操作；所有产出仅通过 Google Docs 工具新建私有文档（严禁共享）。
+- 严格区分文档前缀：同步 JSON 文档标题必须以 `DouyinNightWatch_Report_` 开头（禁止使用 `BiliNightWatch_` 前缀以免串台）。
+
+---
+
+### 第一阶段：逐集全模态硬转录（允许并行，禁止脱离画面瞎猜）
+
+1. 拉取队列清单：`curl -fsSL "https://raw.githubusercontent.com/PuddingTower/douyin-nightwatch/main/data/queue.json" -o /tmp/dy_queue.json`，读取 `items` 中全部 `status == "ready"` 条目（按 `order` 1 → 22 排列）。
+2. 为防止单次上下文塞爆，按每批 4~6 集（或派出独立子 Agent，一集一 Agent，避免串台）执行以下动作：
+   a) 在 `/tmp/<job_id>/` 下载该条目的 `meta_url`、`keyframes_url`（解压全部 `1920x1440` / 原图关键帧 `*.jpg`）与 `mp4_urls`（原帧率无损重封装 `.mp4`）。
+   b) **全模态精看**：
+      - 若 `kind == "video"`：完整观看 `.mp4` 画面与原音轨（尤其留意 0.1~0.5 秒闪帧、网吧/QQ 弹窗音效、低语或异响），并逐张仔细阅读解压出来的所有高清关键帧 `kf_*.jpg`（绝不可漏读小字）；
+      - 若 `kind == "images"`：逐张高清阅读全部 `slide_*.jpg` 原图并听完配套 BGM 音频；
+      - 同步阅读 `meta.json` 中的 `desc` 与 `top_comments`（置顶与高赞热评中的细节补充）。
+   c) 新建两篇私有 Google Docs（严禁共享）：
+      - 可读单集文档：标题为 `【抖音精读】<title>`，包含：一句话核心进展、聊天记录/屏幕文件/表格**逐字原文转录**、**乱码/异常字符原文保留与初步解码**、登场人物状态、MM:SS 关键节点与热评线索。
+      - 结构化同步文档：标题严格为 `DouyinNightWatch_Report_<job_id>`，正文仅写入纯文本标准 ASCII 双引号 JSON（无额外解释或 markdown 围栏）：
+        `{"kind":"video_report","job_id":"<job_id>","batch_id":"<batch_id>","order":<序号>,"aweme_id":"<aweme_id>","title":"<title>","owner":"jadespart","url":"<url>","duration_sec":<秒数>,"one_liner":"<一句话本集进展>","key_takeaways":["要点1",...],"transcript_snippets":["[时间/画面] 说话人/窗口: 逐字原文",...],"mojibake_decoded":["原文: ... -> 编码/线索推演: ...",...],"clues_and_entities":["人物/日期/物品状态变化",...],"timeline_notes":[{"timestamp":"MM:SS","topic":"段落主题","detail":"详细经过与台词","visual_evidence":"画面弹窗/表格/文件名/小字原文"}],"visual_board_details":["闪帧/异常画面/音效/热评线索",...],"deep_analysis":"本集与前作线索关联推演","blindspots_or_risks":["未解疑点",...]}`
+   d) 创建确认后删除 `/tmp/<job_id>/` 临时视频节省磁盘。
+
+---
+
+### 第二阶段：严格按集序（#01 → #22）全案串联总推理
+
+全部 22 期单集文档完成后，主 Agent **严格按 `order` 1 → 22 的发布顺序**通读全部 22 份转录与关键线索（包含第 15 条「十万粉人物设定集」与第 19 条「25w粉问答」官方口径），进行全案汇总推理：
+1. **完整时间线重建**：区分「现实时间（如 2008年11月21日 / 11月27日 / 聊天时间戳）」与「发布/事件推进顺序」，梳理每条时间线上发生了什么。
+2. **全人物关系与状态追踪表**：逐一列出所有核心角色（如 周润康、林晓东、苏雨、阿凯、彭凯、小雨、陈志强、网管、大神 等）的身份设定、各集关键行为、异常变化（如「失踪 / 正在回来 / 已回来 / 被替换 / 声音赊账未还」）。
+3. **全剧乱码、暗语与核心规则汇总**：列出全部出现的编码乱码（如 `银斤拷` / `锟斤拷` 类 UTF-8/GBK 错位）及合理破译结果、核心怪谈规则清单、官方问答已实锤 vs 仍留白的伏笔。
+4. 新建两篇私有 Google Docs（严禁共享）：
+   - 可读总纲文档：标题为 `【千禧网络怪谈全集总评】@jadespart_全22期时间线与真相推演`
+   - 自动同步总评文档：标题严格为 `DouyinNightWatch_Report_Batch_<batch_id>`，正文仅写入纯文本标准 JSON：
+     `{"kind":"batch_summary","batch_id":"<batch_id>","title":"《千禧网络怪谈》全 22 期完整时间线、人物真相与规则总推演","one_liner":"<核心全案总论>","synthesis":"<按时间线展开的完整全案深度解析>","character_states":["角色名：身份 | 关键线索 | 当前状态",...],"common_patterns":["核心规则/乱码破译/未解终极悬念",...]}`
+
+最终向我汇报：① 22 期逐集精读完成情况；②《千禧网络怪谈》核心真相与人物最终状态脉络；③ 总纲 Google Doc 链接与阅览室地址 https://puddingtower.github.io/douyin-nightwatch/ 。

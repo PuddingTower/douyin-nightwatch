@@ -1,0 +1,17 @@
+{
+  "name": "抖音云端夜巡阅览室",
+  "short_name": "抖音夜巡",
+  "description": "Gemini Task (Carbon) 抖音原画视频与图文剧集全模态解析阅览室",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c1017",
+  "theme_color": "#0c1017",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

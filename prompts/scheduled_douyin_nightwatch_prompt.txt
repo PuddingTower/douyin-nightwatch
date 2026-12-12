@@ -1,0 +1,10 @@
+目标：每小时自动巡检 `PuddingTower/douyin-nightwatch` 待看队列，若发现 `status == "ready"` 且尚未精读的抖音视频/图文作品，按 `order` 顺序逐集原生全模态精看并产出私有 Google Docs 报告（前缀 `DouyinNightWatch_Report_<job_id>`）；若队列为空则直接跳过。
+
+安全铁律：
+- 严禁读取任何 token/Cookie/密钥文件，严禁执行 `git push`；所有素材仅从 `PuddingTower/douyin-nightwatch` 公开链接匿名 `curl` 拉取，所有产出仅写入私有 Google Docs（严禁共享）。
+
+执行步骤：
+1. `curl -fsSL "https://raw.githubusercontent.com/PuddingTower/douyin-nightwatch/main/data/queue.json" -o /tmp/dy_queue.json`，读取 `/working_dir/douyin_nightwatch_done.txt`（若无则创建空文件），筛选 `status == "ready"` 且 `job_id` 未在台账中的条目（同时检查 Google Docs 是否已存在 `DouyinNightWatch_Report_<job_id>`）。
+2. 若待看数为 0，直接回复「当前抖音夜巡待看队列为空，跳过本轮。」并立即结束。
+3. 若有待看条目，按 `order` 升序每次领取最多 4 集，下载 `meta_url`、`keyframes_url`（解压全套高清关键帧/原图）与 `mp4_urls`，完整观影并结合热评创建 `【抖音精读】<title>` 与 `DouyinNightWatch_Report_<job_id>`（纯 JSON），完成后追加写入 `/working_dir/douyin_nightwatch_done.txt` 并清理 `/tmp/<job_id>/`。
+4. 若某 `batch_id` 下全部条目已完成且尚未创建总评，严格按 `order` 顺序串联该批次全部单集结论，生成 `【千禧网络怪谈/系列总评】<batch_title>` 与 `DouyinNightWatch_Report_Batch_<batch_id>`。
