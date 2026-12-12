@@ -1,0 +1,27 @@
+目标：完成抖音博主 @jadespart《千禧网络怪谈》全 22 期中的**后半程（第 12 期至第 20 期，含第 15 条「十万粉纪念人物设定集 10P 图文」与第 19 条「25w 粉问答」，即 `order` 12 ~ 22）**原生全模态精读与逐字硬转录，为每一集创建私有 Google Docs；若本轮完成后全部 22 集均已落盘，顺便执行最终**全 22 期按序串联总评**。
+
+安全与全自动铁律（必须严格遵守）：
+1. 全程严禁访问 `douyin.com` 或读取任何 Cookie、token、密钥文件；所有视频包、图文原图包与关键帧均从 `PuddingTower/douyin-nightwatch` 公开 HTTPS 地址匿名 `curl -fsSL` 下载到 `/tmp/`。
+2. 全程严禁执行 `git push` 或任何带鉴权头的外部写操作；所有新建 Google Docs 必须保持私有（严禁开启共享）。
+3. 同步文档标题必须严格以 `DouyinNightWatch_Report_` 开头（严禁使用 `BiliNightWatch_` 前缀）。
+
+执行步骤：
+1. 拉取公开队列：`curl -fsSL "https://raw.githubusercontent.com/PuddingTower/douyin-nightwatch/main/data/queue.json" -o /tmp/dy_queue.json`，筛选 `batch_id == "batch_20261212_141841"` 且 `order` 在 `12` 到 `22` 之间的全部 11 个条目（`dy_ep12_*` ~ `dy_ep22_*`）。
+2. 分 2~3 波派出独立子 Agent（一集一 Agent，互不串台）：
+   - 在 `/tmp/<job_id>/` 下载 `meta_url`、`keyframes_url`（解压全部 `1920x1440` 高清关键帧或图文原图 `slide_*.jpg`）与 `mp4_urls`。
+   - **原生全模态精看**：
+     - 对视频集（#12~#14、#16~#22）：完整观看 `.mp4` 画面帧与原音轨（尤其留意第 13 期乱码、第 14/19 期人员回归表格、第 15 期赊账本、第 17/18/20 期对话与音效），并逐张细读解压出的所有 `1920x1440` 关键帧 `kf_*.jpg`；
+     - 对图文集（`#15`《十万粉纪念人物设定集》10P）：逐张高清阅读全部 `slide_01.jpg ~ slide_10.jpg` 原图人物档案设定与配乐；
+     - 同步阅读 `meta.json` 中的 `desc` 与 `top_comments`（置顶与高赞热评线索）。
+   - 为每集新建两篇私有 Google Docs（严禁共享）：
+     a) 可读单集文档：标题严格为 `【抖音精读】<title>`；
+     b) 结构化同步文档：标题严格为 `DouyinNightWatch_Report_<job_id>`，正文**仅写入纯文本标准 ASCII 双引号 JSON**（字段同 `{"kind":"video_report","job_id":"<job_id>","batch_id":"batch_20261212_141841","order":<order>,"aweme_id":"<aweme_id>","title":"<title>","owner":"jadespart","url":"<url>","duration_sec":<秒数>,"one_liner":"...","key_takeaways":[...],"transcript_snippets":[...],"mojibake_decoded":[...],"clues_and_entities":[...],"timeline_notes":[...],"visual_board_details":[...],"deep_analysis":"...","blindspots_or_risks":[...]}`）。
+   - 确认创建后将 `<job_id>` 追加写入 `/working_dir/douyin_nightwatch_done.txt` 并清理 `/tmp/<job_id>/`。
+3. **跨集总评检查**：
+   - 在 Google Docs 检索 `DouyinNightWatch_Report_dy_ep`，若 `order 1 ~ 22` 共 22 份单集报告均已齐备且尚未创建 `DouyinNightWatch_Report_Batch_batch_20261212_141841`：
+   - 严格按 `order 1 → 22` 顺序通读全部 22 份转录、设定集（#15）与 25w 粉问答（#19），产出：
+     - 可读总纲文档：`【千禧网络怪谈全集总评】@jadespart_全22期时间线与真相推演`
+     - 自动同步总评文档：`DouyinNightWatch_Report_Batch_batch_20261212_141841`（纯 JSON：`{"kind":"batch_summary","batch_id":"batch_20261212_141841","title":"《千禧网络怪谈》全 22 期完整时间线、人物真相与规则总推演","one_liner":"...","synthesis":"...","character_states":[...],"common_patterns":[...]}`）。
+   - 若 `1 ~ 11` 尚有未完成的条目，说明由定时巡检补齐总评即可，不强行拼凑残缺总评。
+
+完成后简明汇报 `order 12 ~ 22` 完成情况、关键伏笔与 Google Docs 链接。

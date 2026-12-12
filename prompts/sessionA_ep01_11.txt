@@ -1,0 +1,19 @@
+目标：完成抖音博主 @jadespart《千禧网络怪谈》全 22 期中的**前半程（第 1 期至第 10 期 + 第 11 期，即 `order` 1 ~ 11）**原生全模态精读与逐字硬转录，为每一集创建私有 Google Docs（可读详尽笔记 + 结构化 JSON 同步文档）。
+
+安全与全自动铁律（必须严格遵守）：
+1. 全程严禁访问 `douyin.com` 或读取任何 Cookie、token、密钥文件；所有视频包与高清关键帧均从 `PuddingTower/douyin-nightwatch` 公开 HTTPS 地址匿名 `curl -fsSL` 下载到 `/tmp/`。
+2. 全程严禁执行 `git push` 或任何带鉴权头的外部写操作；所有新建 Google Docs 必须保持私有（严禁开启共享）。
+3. 同步文档标题必须严格以 `DouyinNightWatch_Report_` 开头（严禁使用 `BiliNightWatch_` 前缀）。
+
+执行步骤：
+1. 拉取公开队列：`curl -fsSL "https://raw.githubusercontent.com/PuddingTower/douyin-nightwatch/main/data/queue.json" -o /tmp/dy_queue.json`，筛选 `batch_id == "batch_20261212_141841"` 且 `order` 在 `1` 到 `11` 之间的全部 11 个条目（`dy_ep01_*` ~ `dy_ep11_*`）。
+2. 分 2~3 波派出独立子 Agent（一集一 Agent，互不串台）：
+   - 在 `/tmp/<job_id>/` 下载 `meta_url`、`keyframes_url`（解压全部 `1920x1440` / `1440x1080` 高清关键帧 `kf_*.jpg`）与 `mp4_urls`（原帧率无损 H.264 `.mp4`）。
+   - **原生全模态完整观看 `.mp4` 视频画面帧与原音轨**（严禁跳看！重点捕捉 0.1~0.5 秒闪帧、网吧/QQ 弹窗、异常音效与低语），同时逐张阅读全部高清关键帧 `kf_*.jpg` 与 `meta.json` 中的 `desc`、`top_comments`（置顶及高赞热评细节）。
+   - 为每集新建两篇私有 Google Docs（严禁共享）：
+     a) 可读单集文档：标题严格为 `【抖音精读】<title>`，完整包含：本集核心进展、所有 QQ/贴吧/记事本/网页弹窗/表格 **逐字原文转录**、任何编码乱码或暗语的**原文精确摘录**、出场人物及状态变化、MM:SS 时间轴、闪帧/音效与热评补充线索。
+     b) 结构化同步文档：标题严格为 `DouyinNightWatch_Report_<job_id>`，正文**仅写入纯文本标准 ASCII 双引号 JSON**（无额外说明文字或 markdown 代码块围栏）：
+        `{"kind":"video_report","job_id":"<job_id>","batch_id":"batch_20261212_141841","order":<order>,"aweme_id":"<aweme_id>","title":"<title>","owner":"jadespart","url":"<url>","duration_sec":<秒数>,"one_liner":"<一句话核心进展>","key_takeaways":["要点1",...],"transcript_snippets":["[MM:SS] 窗口/人物: 逐字原文",...],"mojibake_decoded":["原文: ... -> 编码/线索推演: ...",...],"clues_and_entities":["人物/日期/异常状态",...],"timeline_notes":[{"timestamp":"MM:SS","topic":"段落主题","detail":"详细经过","visual_evidence":"画面文字/弹窗/表格原文"}],"visual_board_details":["闪帧/音效/热评线索",...],"deep_analysis":"本集核心推理与伏笔拆解","blindspots_or_risks":["未解疑点",...]}`
+   - 确认两篇 Doc 创建成功后，将 `<job_id>` 追加写入 `/working_dir/douyin_nightwatch_done.txt` 并删除 `/tmp/<job_id>/` 释放磁盘。
+
+完成后在对话中简明汇总 `order 1 ~ 11` 各集的完成状态、核心线索与对应 Google Docs 链接。
