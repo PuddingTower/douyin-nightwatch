@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T16:11:39+08:00",
-  "ready_count": 12,
-  "done_count": 10,
+  "updatedAt": "2026-12-12T16:16:36+08:00",
+  "ready_count": 10,
+  "done_count": 12,
   "batches": [
     {
       "batch_id": "batch_20261212_141841",
@@ -341,7 +341,7 @@
       "job_id": "dy_ep14_7715051458357431590",
       "batch_id": "batch_20261212_141841",
       "order": 14,
-      "status": "ready",
+      "status": "done",
       "aweme_id": "7715051458357431590",
       "kind": "video",
       "title": "[#14] 千禧网络怪谈第十四期 我就说润康是狠人吧",
@@ -360,13 +360,13 @@
       "meta_url": "https://github.com/PuddingTower/douyin-nightwatch/releases/download/media-inbox/dy_ep14_7715051458357431590_meta.json",
       "focus": "按集号严格顺序深度拆解：1) 逐字转录所有聊天记录(QQ/网吧弹窗/贴吧/表格/寻人启事/记事本)与人物对话；2) 原文保留任何编码乱码或异常字符(如 银斤拷/锟斤拷 类线索)并给出解码推演；3) 记录精确到秒的画面闪帧、异常音效、日期时间节点与热评补充细节；4) 结合前序集数串联人物关系、状态变化(失踪/正在回来/已回来)与全案规则逻辑。",
       "queued_at": "2026-12-12T14:18:41+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T16:16:36+08:00"
     },
     {
       "job_id": "dy_ep15_7716097523983752675",
       "batch_id": "batch_20261212_141841",
       "order": 15,
-      "status": "ready",
+      "status": "done",
       "aweme_id": "7716097523983752675",
       "kind": "images",
       "title": "[#15] 十万粉纪念人物设定集上线啦✨。真的特别感谢大家一直喜欢雾溪网络怪谈系列！也特别感谢大家这段时间对我的支持，我之后会继续好好努力加油，为大（图文10P）",
@@ -385,7 +385,7 @@
       "meta_url": "https://github.com/PuddingTower/douyin-nightwatch/releases/download/media-inbox/dy_ep15_7716097523983752675_meta.json",
       "focus": "按集号严格顺序深度拆解：1) 逐字转录所有聊天记录(QQ/网吧弹窗/贴吧/表格/寻人启事/记事本)与人物对话；2) 原文保留任何编码乱码或异常字符(如 银斤拷/锟斤拷 类线索)并给出解码推演；3) 记录精确到秒的画面闪帧、异常音效、日期时间节点与热评补充细节；4) 结合前序集数串联人物关系、状态变化(失踪/正在回来/已回来)与全案规则逻辑。",
       "queued_at": "2026-12-12T14:18:41+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T16:16:36+08:00"
     },
     {
       "job_id": "dy_ep16_7715516012413619496",
