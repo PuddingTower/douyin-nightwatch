@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T16:07:33+08:00",
-  "ready_count": 15,
-  "done_count": 7,
+  "updatedAt": "2026-12-12T16:11:39+08:00",
+  "ready_count": 12,
+  "done_count": 10,
   "batches": [
     {
       "batch_id": "batch_20261212_141841",
@@ -166,7 +166,7 @@
       "job_id": "dy_ep07_7713430745749949723",
       "batch_id": "batch_20261212_141841",
       "order": 7,
-      "status": "ready",
+      "status": "done",
       "aweme_id": "7713430745749949723",
       "kind": "video",
       "title": "[#07] 千禧网络怪谈第七期 更新，本集为大神视角",
@@ -185,7 +185,7 @@
       "meta_url": "https://github.com/PuddingTower/douyin-nightwatch/releases/download/media-inbox/dy_ep07_7713430745749949723_meta.json",
       "focus": "按集号严格顺序深度拆解：1) 逐字转录所有聊天记录(QQ/网吧弹窗/贴吧/表格/寻人启事/记事本)与人物对话；2) 原文保留任何编码乱码或异常字符(如 银斤拷/锟斤拷 类线索)并给出解码推演；3) 记录精确到秒的画面闪帧、异常音效、日期时间节点与热评补充细节；4) 结合前序集数串联人物关系、状态变化(失踪/正在回来/已回来)与全案规则逻辑。",
       "queued_at": "2026-12-12T14:18:41+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T16:11:39+08:00"
     },
     {
       "job_id": "dy_ep08_7713906712964533544",
@@ -291,7 +291,7 @@
       "job_id": "dy_ep12_7714902060541545762",
       "batch_id": "batch_20261212_141841",
       "order": 12,
-      "status": "ready",
+      "status": "done",
       "aweme_id": "7714902060541545762",
       "kind": "video",
       "title": "[#12] 千禧网络怪谈第十二期 阿凯是有点东西的",
@@ -310,13 +310,13 @@
       "meta_url": "https://github.com/PuddingTower/douyin-nightwatch/releases/download/media-inbox/dy_ep12_7714902060541545762_meta.json",
       "focus": "按集号严格顺序深度拆解：1) 逐字转录所有聊天记录(QQ/网吧弹窗/贴吧/表格/寻人启事/记事本)与人物对话；2) 原文保留任何编码乱码或异常字符(如 银斤拷/锟斤拷 类线索)并给出解码推演；3) 记录精确到秒的画面闪帧、异常音效、日期时间节点与热评补充细节；4) 结合前序集数串联人物关系、状态变化(失踪/正在回来/已回来)与全案规则逻辑。",
       "queued_at": "2026-12-12T14:18:41+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T16:11:39+08:00"
     },
     {
       "job_id": "dy_ep13_7714943480715382051",
       "batch_id": "batch_20261212_141841",
       "order": 13,
-      "status": "ready",
+      "status": "done",
       "aweme_id": "7714943480715382051",
       "kind": "video",
       "title": "[#13] 千禧网络怪谈第十三期 要么怎么说润康是狠人呢",
@@ -335,7 +335,7 @@
       "meta_url": "https://github.com/PuddingTower/douyin-nightwatch/releases/download/media-inbox/dy_ep13_7714943480715382051_meta.json",
       "focus": "按集号严格顺序深度拆解：1) 逐字转录所有聊天记录(QQ/网吧弹窗/贴吧/表格/寻人启事/记事本)与人物对话；2) 原文保留任何编码乱码或异常字符(如 银斤拷/锟斤拷 类线索)并给出解码推演；3) 记录精确到秒的画面闪帧、异常音效、日期时间节点与热评补充细节；4) 结合前序集数串联人物关系、状态变化(失踪/正在回来/已回来)与全案规则逻辑。",
       "queued_at": "2026-12-12T14:18:41+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T16:11:39+08:00"
     },
     {
       "job_id": "dy_ep14_7715051458357431590",
